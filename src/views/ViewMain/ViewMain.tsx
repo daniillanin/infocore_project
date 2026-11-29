@@ -1,7 +1,4 @@
 import './ViewMain.scss'
-// import type { DataContextInterface } from '../../types/DataContextTypes'
-// import { useContext } from 'react'
-// import { dataContext } from '../../contexts/DataContext'
 import type { DataReducerInterface } from '../../types/DataReducerTypes'
 import { useSelector } from 'react-redux'
 import AppNavbar from "../../components/AppNavbar/AppNavbar"
@@ -11,15 +8,14 @@ import { AppStructure } from "../../components/AppSrtucture/AppSrtucture"
 import { AppPage } from '../../components/AppPage/AppPage'
 
 export function ViewMain() {
-    // const { selectedNode } = useContext<DataContextInterface>(dataContext)
     const selectedNode = useSelector((state: DataReducerInterface) => state.selectedNode)
 
-    const visibleNode = () => {
+    const showNode = () => {
         switch (selectedNode?.data?.type) {
             case 'folder':
-                return <AppStructure/>;
+                return <AppStructure/>
             case 'page':
-                return <AppPage/>;
+                return <AppPage/>
             default:
                 return <p>прописать компонент заглушки</p>  
         }
@@ -30,7 +26,7 @@ export function ViewMain() {
             <div className='viewmain-wrapper-main'>
                 <AppTree/>
                 <div className='viewmain-content'>
-                    {visibleNode()}
+                    {showNode()}
                 </div>
             </div>
             <AppFooter />

@@ -8,8 +8,10 @@
         flex-flow: row nowrap;
         flex: 1 0 auto;
         .viewmain-content {
+            display: flex;
+            flex-flow: row;
             flex: 1 0 auto;
-            margin-left: 10px;
+            // margin-left: 10px;
             text-align: center;
         }
     }

@@ -30,15 +30,18 @@ export function AppPage() {
         }
     }
     return (
-        <div className='page-wrapper'> 
-            <div className='page-header'>
+        <>
+            <div className='page-wrapper'> 
+                <div className='page-header'></div>
+                <h1>{selectedNode ? selectedNode.label : ''}</h1>
+                <div className='page-content'>{selectedNode ? <AppEditor content={selectedNode?.data.content} setContent={setContent}/> : ''}</div>
+                <div className='page-footer'></div>
+            </div>
+            <div className='page-buttons-wrapper'>
                 <Button size="small" icon="pi pi-save" severity="success" onClick={saveEdit}/>
                 <Button size="small" icon="pi pi-reply" onClick={() => setVisibleModal(true)}/>
                 <Button size="small" icon="pi pi-trash" severity="danger" onClick={() => dispatch(DELETE_ITEM())}/>
             </div>
-            <h1>{selectedNode ? selectedNode.label : ''}</h1>
-            <div className='page-content'>{selectedNode ? <AppEditor content={selectedNode?.data.content} setContent={setContent}/> : ''}</div>
-            <div className='page-footer'></div>
             <Toast ref={toast}/>
             <AppModal
                 visibleModal={visibleModal}
@@ -47,6 +50,6 @@ export function AppPage() {
                 onSaveButton={() => dispatch(MOVE_ITEM())}>
                 <AppTreeMove/>
             </AppModal>
-        </div>
+        </>
     )
 }

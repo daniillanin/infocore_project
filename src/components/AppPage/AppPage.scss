@@ -1,6 +1,10 @@
 .page-wrapper {
     display: flex;
     flex-flow: column nowrap;
+    flex: 1 0 auto;
+    margin: 0px 10px;
+    border: 1px solid rgb(229, 231, 235);
+    border-radius: 6px;
     height: 100%;
     .page-header {
         display: flex;
@@ -13,5 +17,12 @@
     .page-content {
         margin-top: 10px;
         flex: 1 0 auto;
+    }
+}
+.page-buttons-wrapper {
+    display: flex;
+    flex-flow: column;
+    button {
+        margin-top: 5px;
     }
 }

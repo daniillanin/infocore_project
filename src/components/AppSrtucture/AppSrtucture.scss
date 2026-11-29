@@ -1,11 +1,31 @@
-.wrapper-structure {
+.structure-wrapper {
     display: flex;
+    flex-flow: row wrap;
+    flex: 1 0 auto;
+    margin: 0px 10px;
 }
-.folder-structure {
-    border: 1px solid rgb(187, 187, 187);
-    border-radius: 5px;
-    padding: 10px;
+.structure-pages-wrapper {
+    border: 1px solid rgb(229, 231, 235);
+    border-radius: 6px;
 }
-.page-structure {
+.structure-folder {
+    border: 1px solid rgb(229, 231, 235);
+    border-radius: 6px;
+    padding: 15px;
+    max-height: 50%;
+    min-width: 20%;
+    &:nth-child(1n+1) {
+        margin-right: 5px;
+    }
+}
+.structure-page {
     padding: 10px;
+    text-align: start;
+}
+.structure-buttons-wrapper {
+    display: flex;
+    flex-flow: column;
+    button {
+        margin-top: 5px;
+    }
 }
