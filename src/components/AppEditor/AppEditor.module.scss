@@ -1,15 +1,25 @@
 .editorButtons {
+  padding: 10px;
+  border-radius: 10px;
+  background-color: rgb(229, 231, 235);
+  width: 75%;
+  margin: 15px auto;
   button {
     padding: 0;
     margin-right: 5px;
+    background-color: transparent;
+    border: 1px solid transparent;
   svg {
     // убирает лишний зазор снизу у SVG
     display: block;
-    width: 16px;
-    height: 16px;
+    width: 20px;
+    height: 20px;
     &:not(.color) {
       fill: rgb(43, 42, 42);
       }
+    }
+    &:hover {
+      cursor: pointer
     }
   }
 }
@@ -23,4 +33,22 @@
   display: flex;
   flex-direction: column;
   overflow: scroll;
+}
+.tiptap {
+  ul[data-type="taskList"] {
+    padding-left: 0;
+    list-style-type: none;
+    li { 
+      div {
+        display: inline-block;
+        p {
+          margin: 10px 0px 10px 10px;
+        }
+      }
+    }
+  }
+  // &.resize-cursor {
+  //   cursor: ew-resize;
+  //   cursor: col-resize;
+  // }
 }

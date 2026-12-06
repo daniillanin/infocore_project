@@ -35,7 +35,7 @@ export function AppModal({ children, titleModal, visibleModal, setVisibleModal, 
     const footer = () => {
         return (
             <>
-                <Button onClick={() => openConfirm()}>Отменить</Button>
+                <Button onClick={() => setVisibleModal(false)}>Отменить</Button>
                 <Button onClick={() => openConfirm()}>Сохранить</Button>
             </>
         )

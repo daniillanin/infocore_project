@@ -30,12 +30,12 @@ const FooterButton = styled.button`
 export function AppFooter() {
     return (
         <FooterWrapper>
-            <FooterButton className="pi pi-bookmark">
+            {/* <FooterButton className="pi pi-bookmark">
                 <span>Избранное</span>
             </FooterButton>
             <FooterButton className="pi pi-book">
                 <span>Архив</span>
-            </FooterButton>
+            </FooterButton> */}
         </FooterWrapper>
     )
 }

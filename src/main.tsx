@@ -14,7 +14,7 @@ const router = createBrowserRouter([
   {
     path: '/',
     Component: App,
-    children: [
+    children: [ 
       {
         index: true,
         element: <Navigate to="/main" replace />,
