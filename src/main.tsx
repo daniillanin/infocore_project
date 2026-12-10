@@ -9,6 +9,8 @@ import { RouterProvider } from 'react-router'
 import { App } from './App.tsx'
 import { ViewMain } from './views/ViewMain/ViewMain.tsx'
 import { PrimeReactProvider } from 'primereact/api'
+import { AppPage } from './components/AppPage/AppPage.tsx'
+import { AppStructure } from './components/AppSrtucture/AppSrtucture.tsx'
 
 const router = createBrowserRouter([
   {
@@ -21,7 +23,17 @@ const router = createBrowserRouter([
       },
       {
         path: 'main',
-        Component: ViewMain
+        Component: ViewMain,
+        children: [
+          {
+            path: 'page/:id',
+            Component: AppPage,
+          },
+          {
+            path: 'folder/:id',
+            Component: AppStructure,
+          }
+        ]
       },
       // {
       //   path: 'login',

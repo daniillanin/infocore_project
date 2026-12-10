@@ -1,5 +1,6 @@
 import './AppNavbar.scss'
 import type { DataReducerInterface } from '../../types/DataReducerTypes'
+import type { Library } from '../../types/DataReducerTypes'
 import { SET_SELECTED_LIBRARY } from '../../store/actions/DataActions'
 import { Component } from 'react'
 import { connect } from 'react-redux'
@@ -14,7 +15,7 @@ class AppNavbar extends Component {
         selectedLibrary: null,
         visibleSidebar: false
     }
-    setSelectedLibrary = (value: string): void => {
+    setSelectedLibrary = (value: Library): void => {
         this.setState(() => ({
             selectedLibrary: value
         }))
@@ -28,6 +29,11 @@ class AppNavbar extends Component {
         if (prevState.selectedLibrary !== this.state.selectedLibrary) {
             this.props.SET_SELECTED_LIBRARY(this.state.selectedLibrary)
         }
+        // if (this.props.selectedLibrary !== this.state.selectedLibrary) {
+        //     this.setSelectedLibrary(this.props.selectedLibrary)
+            
+        // }
+        
     }
     render() {
         return (
@@ -35,7 +41,8 @@ class AppNavbar extends Component {
                 <img src="./src/assets/logo.png" alt="" />
                 <Dropdown
                     value={this.state.selectedLibrary}
-                    onChange={(e) => this.setSelectedLibrary(e.value)}
+                    onChange={(e) => {this.setSelectedLibrary(e.value); console.log(e.value);
+                    }}
                     options={this.props.libraries}
                     optionLabel='name' 
                     placeholder='Выберите библиотеку'
@@ -55,7 +62,8 @@ class AppNavbar extends Component {
 
 const mapStateToProps = (state: DataReducerInterface) => {
     return {
-        libraries: state.libraries
+        libraries: state.libraries,
+        selectedLibrary: state.selectedLibrary
     }
 }
 const mapDispatchToProps = {

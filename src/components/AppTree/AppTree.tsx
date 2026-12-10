@@ -2,10 +2,12 @@ import './AppTree.scss'
 import type { TreeNode } from 'primereact/treenode'
 import type { DataReducerInterface } from '../../types/DataReducerTypes'
 import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router'
 import { Tree } from 'primereact/tree'
 import { useDispatch, useSelector } from 'react-redux'
 
 export function AppTree() {
+    const navigate = useNavigate()
     const folders = useSelector((state: DataReducerInterface) => state.folders)
     const pages = useSelector((state: DataReducerInterface) => state.pages)
     const dispatch = useDispatch()
@@ -43,7 +45,15 @@ export function AppTree() {
             selectionMode="single"
             selectionKeys={selectedKey}
             onSelectionChange={(e) => setSelectedKey(e.value as string)}
-            onSelect={(e) => dispatch({type: "SET_SELECTED_NODE", payload: e.node})}
+            onSelect={(e) => {
+                dispatch({type: "SET_SELECTED_NODE", payload: e.node})
+                    if (e.node.data.type === 'page') {
+                        navigate(`page/${e.node.id}`)
+                    } else if (e.node.data.type === 'folder') {
+                        navigate(`folder/${e.node.id}`)
+                    }
+                }
+            }
             onUnselect={() => dispatch({type: "SET_SELECTED_NODE", payload: null})}
             filter
             filterMode="lenient"
