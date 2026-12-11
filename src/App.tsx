@@ -11,8 +11,8 @@ import { DataContextProvider } from './contexts/DataContext'
 export function App() {
   const { id } = useParams()
   const { pathname } = useLocation()
-  const selectedLibrary = useSelector((state: DataReducerInterface) => state.selectedLibrary)
-  const libraries = useSelector((state: DataReducerInterface) => state.libraries)
+  const selectedLibrary = useSelector((state: DataReducerInterface) => state.dataReducer.selectedLibrary)
+  const libraries = useSelector((state: DataReducerInterface) => state.dataReducer.libraries)
   const dispatch = useDispatch()
 
   useEffect(() => {

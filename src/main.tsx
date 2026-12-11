@@ -8,6 +8,7 @@ import { createBrowserRouter, Navigate } from 'react-router'
 import { RouterProvider } from 'react-router'
 import { App } from './App.tsx'
 import { ViewMain } from './views/ViewMain/ViewMain.tsx'
+import { ViewLogin } from './views/ViewLogin/ViewLogin.tsx'
 import { PrimeReactProvider } from 'primereact/api'
 import { AppPage } from './components/AppPage/AppPage.tsx'
 import { AppStructure } from './components/AppSrtucture/AppSrtucture.tsx'
@@ -35,10 +36,10 @@ const router = createBrowserRouter([
           }
         ]
       },
-      // {
-      //   path: 'login',
-      //   Component: ViewLogin
-      // }
+      {
+        path: 'login',
+        Component: ViewLogin
+      }
     ]
   }
 ])

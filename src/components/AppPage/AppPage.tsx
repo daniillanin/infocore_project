@@ -14,8 +14,8 @@ export function AppPage() {
     const [ inputTitilePage, setInputTitilePage ] = useState('')
     const [ visibleModalMovePage, setVisibleModalMovePage ] = useState(false)
     const [ visibleModalEditTitlePage, setVisibleModalEditTitlePage ] = useState(false)
-    const selectedNode = useSelector((state: DataReducerInterface) => state.selectedNode)
-    const pages = useSelector((state: DataReducerInterface) => state.pages)
+    const selectedNode = useSelector((state: DataReducerInterface) => state.dataReducer.selectedNode)
+    const pages = useSelector((state: DataReducerInterface) => state.dataReducer.pages)
     const dispatch = useDispatch()
     const toast = useRef(null)
 

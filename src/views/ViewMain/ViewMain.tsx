@@ -8,7 +8,7 @@ import { AppStructure } from "../../components/AppSrtucture/AppSrtucture"
 import { AppPage } from '../../components/AppPage/AppPage'
 
 export function ViewMain() {
-    const selectedNode = useSelector((state: DataReducerInterface) => state.selectedNode)
+    const selectedNode = useSelector((state: DataReducerInterface) => state.dataReducer.selectedNode)
 
     const showNode = () => {
         switch (selectedNode?.data?.type) {

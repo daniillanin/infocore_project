@@ -8,8 +8,8 @@ import { useDispatch, useSelector } from 'react-redux'
 
 export function AppTree() {
     const navigate = useNavigate()
-    const folders = useSelector((state: DataReducerInterface) => state.folders)
-    const pages = useSelector((state: DataReducerInterface) => state.pages)
+    const folders = useSelector((state: DataReducerInterface) => state.dataReducer.folders)
+    const pages = useSelector((state: DataReducerInterface) => state.dataReducer.pages)
     const dispatch = useDispatch()
     const [structure, setStructure] = useState<TreeNode[]>([])
     const [selectedKey, setSelectedKey] = useState<string | null>(null)

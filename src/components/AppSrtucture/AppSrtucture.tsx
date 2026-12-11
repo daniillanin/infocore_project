@@ -15,8 +15,8 @@ export function AppStructure() {
     const [ structure, setStructure ] = useState<TreeNode[]>([])
     const [ visibleModalMoveFolder, setVisibleModalMoveFolder ] = useState(false)
     const [ visibleModalEditTitleFolder, setVisibleModalEditTitleFolder ] = useState(false)
-    const selectedNode = useSelector((state: DataReducerInterface) => state.selectedNode)
-    const folders = useSelector((state: DataReducerInterface) => state.folders)
+    const selectedNode = useSelector((state: DataReducerInterface) => state.dataReducer.selectedNode)
+    const folders = useSelector((state: DataReducerInterface) => state.dataReducer.folders)
     const dispatch = useDispatch()
     const toast = useRef(null)
 

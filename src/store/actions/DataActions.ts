@@ -29,7 +29,7 @@ export const CREATE_LIBRARY = () => async (dispatch: any): Promise<void> => {
     !error ? dispatch({type: 'CREATE_LIBRARY', payload: library}) : null
 }
 export const CREATE_PAGE = () => async (dispatch: any, getState: any): Promise<void> => {
-    const selectedLibrary = getState().selectedLibrary
+    const selectedLibrary = getState().dataReducer.selectedLibrary
     if (selectedLibrary) {
         const createUUID = crypto.randomUUID()
         const page: TreeNode = {
@@ -59,7 +59,7 @@ export const CREATE_PAGE = () => async (dispatch: any, getState: any): Promise<v
     }
 }
 export const CREATE_FOLDER = () => async (dispatch: any, getState: any): Promise<void> => {
-    const selectedLibrary = getState().selectedLibrary
+    const selectedLibrary = getState().dataReducer.selectedLibrary
     if (selectedLibrary) {
         const createUUID = crypto.randomUUID()
         const folder: TreeNode = {
@@ -89,10 +89,10 @@ export const CREATE_FOLDER = () => async (dispatch: any, getState: any): Promise
     }
 }
 export const MOVE_ITEM = () => async (dispatch: any, getState: any): Promise<void> => {
-    const folders = getState().folders
-    const pages = getState().pages
-    const selectedNode = getState().selectedNode
-    const selectedNodeMove = getState().selectedNodeMove
+    const folders = getState().dataReducer.folders
+    const pages = getState().dataReducer.pages
+    const selectedNode = getState().dataReducer.selectedNode
+    const selectedNodeMove = getState().dataReducer.selectedNodeMove
     if (selectedNodeMove) {
         if (selectedNode?.data.type === 'folder') {
             const { error } = await supabase.from('folders').update({data: {...selectedNode.data, parentFolderID: selectedNodeMove.id}}).eq('id', selectedNode.id)
@@ -125,9 +125,9 @@ export const MOVE_ITEM = () => async (dispatch: any, getState: any): Promise<voi
     }
 }
 export const DELETE_ITEM = () => async (dispatch: any, getState: any): Promise<void> => {
-    const folders = getState().folders
-    const pages = getState().pages
-    const selectedNode = getState().selectedNode
+    const folders = getState().dataReducer.folders
+    const pages = getState().dataReducer.pages
+    const selectedNode = getState().dataReducer.selectedNode
     if (selectedNode.data.type === 'folder') {
         const { data: childrenFolders } = await supabase.from('folders').select().eq('data->>parentFolderID', selectedNode?.id)
         const { data: childrenPages } = await supabase.from('pages').select().eq('data->>parentFolderID', selectedNode?.id)

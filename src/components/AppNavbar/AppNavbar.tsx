@@ -41,8 +41,7 @@ class AppNavbar extends Component {
                 <img src="./src/assets/logo.png" alt="" />
                 <Dropdown
                     value={this.state.selectedLibrary}
-                    onChange={(e) => {this.setSelectedLibrary(e.value); console.log(e.value);
-                    }}
+                    onChange={(e) => this.setSelectedLibrary(e.value)}
                     options={this.props.libraries}
                     optionLabel='name' 
                     placeholder='Выберите библиотеку'
@@ -62,8 +61,8 @@ class AppNavbar extends Component {
 
 const mapStateToProps = (state: DataReducerInterface) => {
     return {
-        libraries: state.libraries,
-        selectedLibrary: state.selectedLibrary
+        libraries: state.dataReducer.libraries,
+        selectedLibrary: state.dataReducer.selectedLibrary
     }
 }
 const mapDispatchToProps = {

@@ -6,8 +6,8 @@ import { Tree } from 'primereact/tree'
 import { useSelector, useDispatch } from 'react-redux'
 
 export function AppTreeMove() {
-    const folders = useSelector((state: DataReducerInterface) => state.folders)
-    const selectedNode = useSelector((state: DataReducerInterface) => state.selectedNode)
+    const folders = useSelector((state: DataReducerInterface) => state.dataReducer.folders)
+    const selectedNode = useSelector((state: DataReducerInterface) => state.dataReducer.selectedNode)
     const dispatch = useDispatch()
     const [structure, setStructure] = useState<TreeNode[]>([])
     const [selectedKey, setSelectedKey] = useState<string | null>(null)
