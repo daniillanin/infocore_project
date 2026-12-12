@@ -1,7 +1,10 @@
 export interface AuthReducerInterface {
-    email: string | null,
-    login: string | null,
-    firstName: string | null,
-    lastName: string | null,
-    role: string | null,
+    currentUser: User | null
+}
+export interface User {
+    id: string,
+    email: string,
+    firstName: string,
+    lastName: string,
+    role: string
 }

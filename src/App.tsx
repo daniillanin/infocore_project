@@ -15,6 +15,16 @@ export function App() {
   const libraries = useSelector((state: DataReducerInterface) => state.dataReducer.libraries)
   const dispatch = useDispatch()
 
+  const getCurrentUser = async (): Promise<void> => {
+    const { data } = await supabase.auth.getUser()
+    console.log(data.user?.id);
+    
+  }
+
+  useEffect(() => {
+    getCurrentUser()
+  }, [])
+
   useEffect(() => {
     dispatch(GET_LIBRARIES())
   }, [])

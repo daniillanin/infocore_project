@@ -1,18 +1,12 @@
 import type { AuthReducerInterface } from '../../types/AuthReducerTypes'
 
 const initialState: AuthReducerInterface = {
-    email: null,
-    login: null,
-    firstName: null,
-    lastName: null,
-    role: null
+    currentUser: null
 }
 export const authReducer = (state = initialState, action: any) => {
     switch(action.type) {
         case 'CREATE_USER':
-            return state
-        case 'SET_USER':
-            return state
+            return {...state, currentUser: action.payload} 
         default:
             return state  
     }
