@@ -63,18 +63,23 @@ export function AppStructure() {
     }
 
     useEffect(() => {
-        const completeStructure: TreeNode[] = []
-        const traverse = (node: TreeNode) => {
-            if (node.data?.type === 'folder') {
-                const pagesFolder = (node.children || []).filter((child) => child.data?.type === 'page')
-                completeStructure.push({...node, children: pagesFolder})
+        if (selectedNode) {
+            const completeStructure: TreeNode[] = []
+            const traverse = (node: TreeNode) => {
+                if (node.data?.type === 'folder') {
+                    const pagesFolder = (node.children || []).filter((child) => child.data?.type === 'page')
+                    completeStructure.push({...node, children: pagesFolder})
+                }
+                if (Array.isArray(node.children)) {
+                    node.children.forEach(traverse)
+                }
             }
-            if (Array.isArray(node.children)) {
-                node.children.forEach(traverse)
-            }
+            traverse(selectedNode)
+            setStructure(() => completeStructure)
+        } else {
+            console.log('Прописать логику что делать если selectedNode = null');
+            setStructure(() => [])
         }
-        traverse(selectedNode!)
-        setStructure(() => completeStructure)
     }, [selectedNode])
 
     return (

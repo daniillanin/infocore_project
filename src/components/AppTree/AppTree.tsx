@@ -2,17 +2,19 @@ import './AppTree.scss'
 import type { TreeNode } from 'primereact/treenode'
 import type { DataReducerInterface } from '../../types/DataReducerTypes'
 import { useEffect, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
 import { useNavigate } from 'react-router'
 import { Tree } from 'primereact/tree'
-import { useDispatch, useSelector } from 'react-redux'
 
 export function AppTree() {
-    const navigate = useNavigate()
+    // const [ structure, setStructure ] = useState<TreeNode[]>([])
+    // const [ selectedKey, setSelectedKey ] = useState<string | null>(null)
     const folders = useSelector((state: DataReducerInterface) => state.dataReducer.folders)
     const pages = useSelector((state: DataReducerInterface) => state.dataReducer.pages)
+    const structure = useSelector((state: DataReducerInterface) => state.dataReducer.structure)
+    const selectedKey = useSelector((state: DataReducerInterface) => state.dataReducer.selectedKeyTree)
     const dispatch = useDispatch()
-    const [structure, setStructure] = useState<TreeNode[]>([])
-    const [selectedKey, setSelectedKey] = useState<string | null>(null)
+    const navigate = useNavigate()
 
     useEffect(() => {
         if (folders && pages) {
@@ -35,18 +37,20 @@ export function AppTree() {
                     completeStructure.push(item)
                 }
             })
-            setStructure(completeStructure)
+            // setStructure(completeStructure)
+            dispatch({type: 'SET_STRUCTURE', payload: completeStructure})
         }
     }, [folders, pages])
 
     return (
+        <>
         <Tree
             value={structure}
             selectionMode="single"
             selectionKeys={selectedKey}
-            onSelectionChange={(e) => setSelectedKey(e.value as string)}
+            onSelectionChange={(e) => dispatch({type: 'SET_SELECTED_KEY_TREE', payload: e.value})}
             onSelect={(e) => {
-                dispatch({type: "SET_SELECTED_NODE", payload: e.node})
+                dispatch({type: 'SET_SELECTED_NODE', payload: e.node})
                     if (e.node.data.type === 'page') {
                         navigate(`page/${e.node.id}`)
                     } else if (e.node.data.type === 'folder') {
@@ -54,12 +58,15 @@ export function AppTree() {
                     }
                 }
             }
-            onUnselect={() => dispatch({type: "SET_SELECTED_NODE", payload: null})}
+            onUnselect={() => dispatch({type: 'SET_SELECTED_NODE', payload: null})}
             filter
             filterMode="lenient"
             filterPlaceholder="Поиск"
             emptyMessage="Ничего не найдено"
             className='tree'
         />
+        {/* <button onClick={() => dispatch({type: 'SET_SELECTED_KEY_TREE', payload: "43c31305-251d-4ce7-bf74-ffb130f86b72"})}>TEST</button> */}
+        </>
+        
     )
 }

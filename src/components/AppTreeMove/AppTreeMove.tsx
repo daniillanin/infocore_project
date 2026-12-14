@@ -14,7 +14,7 @@ export function AppTreeMove() {
 
     useEffect(() => {
         if (folders) {
-            //клон массива папок с исключением выбранной папки из списка дерева
+            //клон массива папок с исключением выбранной папки
             const cloneFolders: TreeNode[] = structuredClone(folders).filter((folder) => folder.id !== selectedNode?.id)
             //распределение вложенности папок по структуре
             const foldersMap = new Map<string, TreeNode>()
