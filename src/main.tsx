@@ -1,10 +1,11 @@
 import './main.scss'
 import 'primeicons/primeicons.css'
 import "primereact/resources/themes/lara-light-cyan/theme.css"
+import { supabase } from './database/supabase.ts'
 import { createRoot } from 'react-dom/client'
 import { Provider } from 'react-redux'
 import { store } from './store/store'
-import { createBrowserRouter, Navigate } from 'react-router'
+import { createBrowserRouter, Navigate, redirect } from 'react-router'
 import { RouterProvider } from 'react-router'
 import { App } from './App.tsx'
 import { ViewMain } from './views/ViewMain/ViewMain.tsx'
@@ -12,6 +13,15 @@ import { ViewLogin } from './views/ViewLogin/ViewLogin.tsx'
 import { PrimeReactProvider } from 'primereact/api'
 import { AppPage } from './components/AppPage/AppPage.tsx'
 import { AppStructure } from './components/AppSrtucture/AppSrtucture.tsx'
+
+const requireAuth = async (): Promise<Response | null> => {
+  const { data } = await supabase.auth.getUser()
+  if (data.user) {
+    return null //разрешенный переход
+  } else {
+    return redirect('/login')
+  }
+}
 
 const router = createBrowserRouter([
   {
@@ -24,6 +34,7 @@ const router = createBrowserRouter([
       },
       {
         path: 'main',
+        loader: requireAuth,
         Component: ViewMain,
         children: [
           {

@@ -1,11 +1,9 @@
 import './ViewLogin.scss'
-// import type { User } from '../../types/AuthReducerTypes'
 import { CREATE_USER } from '../../store/actions/AuthActions'
 import { useState } from 'react'
 import { useDispatch } from 'react-redux'
 
 export function ViewLogin() {
-    // const [ user, setUser ] = useState<User | null>(null)
     const [ firstName, setFirstName ] = useState('')
     const [ lastName, setLastName ] = useState('')
     const [ email, setEmail ] = useState('')
@@ -13,7 +11,6 @@ export function ViewLogin() {
     const dispatch = useDispatch()
 
     const createUser = (): void => {
-        const userID = crypto.randomUUID()
         dispatch(CREATE_USER({
             email: email,
             firstName: firstName,
