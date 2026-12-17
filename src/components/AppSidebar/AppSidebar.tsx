@@ -3,6 +3,7 @@ import type { AppSidebarPropInterface } from './AppSidebarTypes'
 import { CREATE_PAGE, CREATE_FOLDER, CREATE_LIBRARY } from '../../store/actions/DataActions'
 import { useState } from 'react'
 import { useDispatch } from 'react-redux'
+import { useNavigate } from 'react-router'
 import { Sidebar } from 'primereact/sidebar'
 import { Button } from 'primereact/button'
 import { AppConfirm } from '../AppConfirm/AppConfirm'
@@ -11,11 +12,16 @@ import { supabase } from '../../database/supabase'
 export default function AppSidebar({visible, setVisible}: AppSidebarPropInterface) {
     const [ visibleConfirm, setVisibleConfirm ] = useState(false)
     const dispatch = useDispatch()
+    const navigate = useNavigate()
 
     const singOutUser = async () => {
         const { error } = await supabase.auth.signOut()
-        if (error) {
-            console.log('Ошибка выхода пользователя')            
+        if (!error) {
+            dispatch({type: 'SET_CURRENT_USER', payload: null})
+            navigate('/login')
+            console.log('Успешный выход пользователя')      
+        } else {
+            console.log('Ошибка выхода пользователя')  
         }
     }
 
@@ -27,7 +33,7 @@ export default function AppSidebar({visible, setVisible}: AppSidebarPropInterfac
                     <Button onClick={() => {dispatch(CREATE_PAGE())}}>Создать страницу</Button>
                     <Button onClick={() => {setVisibleConfirm(true)}}>Создать папку</Button>
                     <Button onClick={() => singOutUser()}>Выйти</Button>
-                    {/* добавить кнопки перехода в избранное, архив, изменения профиля, выхода */}
+                    {/* добавить кнопки изменения профиля, выхода */}
                 </div>
             </Sidebar>
             <AppConfirm

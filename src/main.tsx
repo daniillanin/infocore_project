@@ -1,9 +1,10 @@
 import './main.scss'
 import 'primeicons/primeicons.css'
 import "primereact/resources/themes/lara-light-cyan/theme.css"
+import { UPDATE_USER } from './store/actions/AuthActions.ts'
 import { supabase } from './database/supabase.ts'
 import { createRoot } from 'react-dom/client'
-import { Provider } from 'react-redux'
+import { Provider} from 'react-redux'
 import { store } from './store/store'
 import { createBrowserRouter, Navigate, redirect } from 'react-router'
 import { RouterProvider } from 'react-router'
@@ -17,6 +18,7 @@ import { AppStructure } from './components/AppSrtucture/AppSrtucture.tsx'
 const requireAuth = async (): Promise<Response | null> => {
   const { data } = await supabase.auth.getUser()
   if (data.user) {
+    store.dispatch(UPDATE_USER(data.user.id))
     return null //разрешенный переход
   } else {
     return redirect('/login')

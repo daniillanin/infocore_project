@@ -5,7 +5,7 @@ const initialState: AuthReducerInterface = {
 }
 export const authReducer = (state = initialState, action: any) => {
     switch(action.type) {
-        case 'CREATE_USER':
+        case 'SET_CURRENT_USER':
             return {...state, currentUser: action.payload} 
         default:
             return state  
