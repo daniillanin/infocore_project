@@ -1,24 +1,19 @@
 import './AppNavbar.scss'
+// import { dataContext } from '../../contexts/DataContext'
 import type { DataReducerInterface } from '../../types/DataReducerTypes'
-import type { Library } from '../../types/DataReducerTypes'
 import { SET_SELECTED_LIBRARY } from '../../store/actions/DataActions'
 import { Component } from 'react'
 import { connect } from 'react-redux'
-import { dataContext } from '../../contexts/DataContext'
+import { Navigate } from 'react-router'
 import { Avatar } from 'primereact/avatar'
 import { Dropdown } from 'primereact/dropdown'
 import AppSidebar from '../AppSidebar/AppSidebar'
 
 class AppNavbar extends Component {
-    static contextType = dataContext
+    // static contextType = dataContext
     state = {
-        selectedLibrary: null,
-        visibleSidebar: false
-    }
-    setSelectedLibrary = (value: Library): void => {
-        this.setState(() => ({
-            selectedLibrary: value
-        }))
+        visibleSidebar: false,
+        redirectToStart: false
     }
     setVisibleSidebar = (value: boolean): void => {
             this.setState(() => ({
@@ -26,22 +21,23 @@ class AppNavbar extends Component {
         }))
     }
     componentDidUpdate(prevProps, prevState): void {
-        if (prevState.selectedLibrary !== this.state.selectedLibrary) {
-            this.props.SET_SELECTED_LIBRARY(this.state.selectedLibrary)
+        if (this.state.redirectToStart) {
+            this.setState({ redirectToStart: false })
         }
-        // if (this.props.selectedLibrary !== this.state.selectedLibrary) {
-        //     this.setSelectedLibrary(this.props.selectedLibrary)
-            
-        // }
-        
     }
     render() {
+        if (this.state.redirectToStart) {
+            return <Navigate to='start' />
+        }
         return (
             <div className='navbar-wrapper'>
                 <img src="./src/assets/logo.png" alt="" />
                 <Dropdown
-                    value={this.state.selectedLibrary}
-                    onChange={(e) => this.setSelectedLibrary(e.value)}
+                    value={this.props.selectedLibrary}
+                    onChange={(e) => {
+                        this.props.SET_SELECTED_LIBRARY(e.value)
+                        this.setState({ redirectToStart: true })
+                    }}
                     options={this.props.libraries}
                     optionLabel='name' 
                     placeholder='Выберите библиотеку'

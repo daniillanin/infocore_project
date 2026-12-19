@@ -40,6 +40,10 @@ const router = createBrowserRouter([
         Component: ViewMain,
         children: [
           {
+            path: 'start',
+            element: <div>прописать компонент без выбора папок и страниц</div>,
+          },
+          {
             path: 'page/:id',
             Component: AppPage,
           },
