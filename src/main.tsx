@@ -24,6 +24,15 @@ const requireAuth = async (): Promise<Response | null> => {
     return redirect('/login')
   }
 }
+const loginWithAuth = async (request): Promise<Response | null> => {
+  const { data } = await supabase.auth.getUser()
+  const pathname = new URL(request.url).pathname
+  if (data.user && pathname === '/login') {
+    return redirect('/main')
+  } else {
+    return null //разрешенный переход
+  }
+}
 
 const router = createBrowserRouter([
   {
@@ -55,6 +64,7 @@ const router = createBrowserRouter([
       },
       {
         path: 'login',
+        loader: ({ request, params }) => loginWithAuth(request),
         Component: ViewLogin
       }
     ]

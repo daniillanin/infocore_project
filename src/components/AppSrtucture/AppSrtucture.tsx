@@ -4,6 +4,7 @@ import type { TreeNode } from 'primereact/treenode'
 import { MOVE_ITEM, DELETE_ITEM } from '../../store/actions/DataActions'
 import { supabase } from '../../database/supabase'
 import { useEffect, useState, useRef } from 'react'
+import { useNavigate } from 'react-router'
 import { useSelector, useDispatch } from 'react-redux'
 import { AppModal } from '../AppModal/AppModal'
 import { AppTreeMove } from '../AppTreeMove/AppTreeMove'
@@ -18,6 +19,7 @@ export function AppStructure() {
     const selectedNode = useSelector((state: DataReducerInterface) => state.dataReducer.selectedNode)
     const folders = useSelector((state: DataReducerInterface) => state.dataReducer.folders)
     const dispatch = useDispatch()
+    const navigate = useNavigate()
     const toast = useRef(null)
 
     const showStructure = () => {
@@ -77,7 +79,7 @@ export function AppStructure() {
             traverse(selectedNode)
             setStructure(() => completeStructure)
         } else {
-            console.log('Прописать логику что делать если selectedNode = null');
+            // navigate('/main/start')
             setStructure(() => [])
         }
     }, [selectedNode])

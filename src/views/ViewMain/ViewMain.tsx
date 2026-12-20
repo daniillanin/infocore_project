@@ -1,8 +1,8 @@
 import './ViewMain.scss'
+import { Outlet } from 'react-router'
 import AppNavbar from "../../components/AppNavbar/AppNavbar"
 import { AppTree } from "../../components/AppTree/AppTree"
 import { AppFooter } from '../../components/AppFooter/AppFooter'
-import { Outlet } from 'react-router'
 
 export function ViewMain() {
     return (

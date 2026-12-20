@@ -5,6 +5,12 @@ import { supabase } from '../../database/supabase'
 export const SET_SELECTED_LIBRARY = (selectedLibrary: Library) => {
     return { type: 'SET_SELECTED_LIBRARY', payload: selectedLibrary }
 }
+export const SET_SELECTED_NODE = (selectedNode: TreeNode) => {
+    return { type: 'SET_SELECTED_NODE', payload: selectedNode }
+}
+export const SET_SELECTED_KEY_TREE = (selectedKeyTree: string) => {
+    return { type: 'SET_SELECTED_KEY_TREE', payload: selectedKeyTree }
+}
 export const GET_LIBRARIES = () => async (dispatch: any): Promise<void> => {
     const { data: libraries } = await supabase.from('libraries').select('*')
     dispatch({type: 'SET_LIBRARIES', payload: libraries})

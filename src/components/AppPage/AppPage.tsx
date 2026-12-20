@@ -52,7 +52,7 @@ export function AppPage() {
                 <div className='page-header'>
                     <h1>{selectedNode?.label}</h1>
                 </div>
-                <div className='page-content'>{selectedNode ? <AppEditor content={selectedNode?.data.content} setContent={setContent}/> : ''}</div>
+                <div className='page-content'>{<AppEditor content={selectedNode?.data.content} setContent={setContent}/>}</div>
                 <div className='page-footer'></div>
             </div>
             <div className='page-buttons-wrapper'>
