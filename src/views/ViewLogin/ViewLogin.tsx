@@ -9,6 +9,7 @@ import { IconField } from 'primereact/iconfield'
 import { InputIcon } from 'primereact/inputicon'     
 
 export function ViewLogin() {
+    const [ loginInputView, setloginInputView ] = useState(true)
     const [ firstName, setFirstName ] = useState('')
     const [ lastName, setLastName ] = useState('')
     const [ email, setEmail ] = useState('')
@@ -30,26 +31,45 @@ export function ViewLogin() {
             role: 'user'
         }))
     }
+    const loginOrRegistration = () => {
+        if (loginInputView) {
+            return (
+                <>
+                    <IconField iconPosition="right">
+                        <InputIcon className="pi pi-user"/>
+                        <InputText placeholder='Email' value={email} onChange={(e) => setEmail(e.target.value)}/>
+                    </IconField>
+                    <Password placeholder='Пароль' toggleMask value={password} onChange={(e) => setPassword(e.target.value)}/>
+                    <Button className='viewlogin-button' onClick={loginUser}>Войти</Button>
+                    <a onClick={() => setloginInputView((prev) => !prev)}>Регистрация</a>
+                </>
+            )
+        } else {
+            return (
+                <>
+                    <IconField iconPosition="right">
+                        <InputIcon className="pi pi-user"/>
+                        <InputText placeholder='Имя' value={firstName} onChange={(e) => setFirstName(e.target.value)}/>
+                    </IconField>
+                    <IconField iconPosition="right">
+                        <InputIcon className="pi pi-user"/>
+                        <InputText placeholder='Фамилия' value={lastName} onChange={(e) => setLastName(e.target.value)}/>
+                    </IconField>
+                    <IconField iconPosition="right">
+                        <InputIcon className="pi pi-user"/>
+                        <InputText placeholder='Email' value={email} onChange={(e) => setEmail(e.target.value)}/>
+                    </IconField>
+                    <Password placeholder='Пароль' toggleMask value={password} onChange={(e) => setPassword(e.target.value)}/>
+                    <Button className='viewlogin-button' onClick={createUser}>Зарегистрироваться</Button>
+                    <a onClick={() => setloginInputView((prev) => !prev)}>Войти</a>
+                </>
+            )
+        }
+    }
     return (
         <div className='viewlogin-wrapper'>
             <div className="viewlogin-content">
-
-                {/* <IconField iconPosition="right">
-                    <InputIcon className="pi pi-user"/>
-                    <InputText placeholder='Имя' value={firstName} onChange={(e) => setFirstName(e.target.value)}/>
-                </IconField>
-                <IconField iconPosition="right">
-                    <InputIcon className="pi pi-user"/>
-                    <InputText placeholder='Фамилия' value={lastName} onChange={(e) => setLastName(e.target.value)}/>
-                </IconField> */}
-
-                <IconField iconPosition="right">
-                    <InputIcon className="pi pi-user"/>
-                    <InputText placeholder='Email' value={email} onChange={(e) => setEmail(e.target.value)}/>
-                </IconField>
-                <Password placeholder='Пароль' toggleMask value={password} onChange={(e) => setPassword(e.target.value)}/>
-                <Button className='viewlogin-button' onClick={loginUser}>Войти</Button>
-                {/* <Button className='viewlogin-button' onClick={createUser}>Зарегистрироваться</Button> */}
+                {loginOrRegistration()}
             </div>
         </div>
     )

@@ -8,16 +8,19 @@
         display: flex;
         flex-flow: column nowrap;
         align-items: center;
-        // width: 500px;
         padding: 30px;
         border: 1px solid rgb(209, 213, 219);
         border-radius: 15px;
         div:nth-child(1n+1){
             margin-bottom: 10px;
         }
+        a {
+            cursor: pointer;
+        }
     }
 }
 .viewlogin-button {
+    margin-bottom: 10px;
     width: 100%;
     justify-content: center;
 }
