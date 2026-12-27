@@ -1,5 +1,6 @@
 import './App.scss'
 import type { DataReducerInterface } from './types/DataReducerTypes'
+import type { AuthReducerInterface } from './types/AuthReducerTypes'
 import type { Library } from './types/DataReducerTypes'
 import type { TreeNode } from 'primereact/treenode'
 import { supabase } from './database/supabase'
@@ -13,23 +14,15 @@ import { DataContextProvider } from './contexts/DataContext'
 export function App() {
   const { id } = useParams()
   const { pathname } = useLocation()
+  const currentUser = useSelector((state: AuthReducerInterface) => state.authReducer.currentUser)
   const selectedLibrary = useSelector((state: DataReducerInterface) => state.dataReducer.selectedLibrary)
   const libraries = useSelector((state: DataReducerInterface) => state.dataReducer.libraries)
   const structure = useSelector((state: DataReducerInterface) => state.dataReducer.structure)
   const dispatch = useDispatch()
 
-  const getCurrentUser = async (): Promise<void> => {
-    const { data } = await supabase.auth.getUser()
-    console.log(`User: ${data.user?.id}`);
-  }
-
   useEffect(() => {
-    getCurrentUser()
-  }, [])
-
-  useEffect(() => {
-    dispatch(GET_LIBRARIES())
-  }, [])
+    currentUser ? dispatch(GET_LIBRARIES(currentUser.libraries)) : null
+  }, [currentUser])
 
   useEffect(() => {
     if (libraries) {
@@ -45,6 +38,7 @@ export function App() {
               dispatch({type: 'SET_SELECTED_KEY_TREE', payload: page.id})
           } else {
             //что делать если в массиве доступных библиотек пользователя нет той к которой принадлежит искомая страница
+            console.log('показ заглушки')
           }
         }
         getPage()
@@ -75,6 +69,7 @@ export function App() {
               dispatch({type: 'SET_SELECTED_KEY_TREE', payload: folder.id})
           } else {
             //что делать если в массиве доступных библиотек пользователя нет той к которой принадлежит искомая папка
+            console.log('показ заглушки')
           }
         }
         getFolder()

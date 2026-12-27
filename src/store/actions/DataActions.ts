@@ -11,9 +11,14 @@ export const SET_SELECTED_NODE = (selectedNode: TreeNode) => {
 export const SET_SELECTED_KEY_TREE = (selectedKeyTree: string) => {
     return { type: 'SET_SELECTED_KEY_TREE', payload: selectedKeyTree }
 }
-export const GET_LIBRARIES = () => async (dispatch: any): Promise<void> => {
+export const GET_LIBRARIES = (librariesIDs: string[] | null) => async (dispatch: any): Promise<void> => {
     const { data: libraries } = await supabase.from('libraries').select('*')
-    dispatch({type: 'SET_LIBRARIES', payload: libraries})
+    if (libraries && librariesIDs) {
+        const userLibraries = libraries.filter((library) => librariesIDs.includes(library.id))
+        dispatch({type: 'SET_LIBRARIES', payload: userLibraries})
+    } else {
+        dispatch({type: 'SET_LIBRARIES', payload: []})
+    }
 }
 export const GET_FOLDERS = (selectedLibrary: Library) => async (dispatch: any): Promise<void> => {
     const { data: folders } = await supabase.from('folders').select().eq('data->>libraryID', selectedLibrary?.id)

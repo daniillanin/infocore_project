@@ -34,7 +34,7 @@ const loginWithAuth = async (request): Promise<Response | null> => {
   }
 }
 
-const router = createBrowserRouter([
+ export const router = createBrowserRouter([
   {
     path: '/',
     Component: App,

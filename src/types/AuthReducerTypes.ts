@@ -6,5 +6,6 @@ export interface User {
     email: string,
     firstName: string,
     lastName: string,
-    role: string
+    role: string,
+    libraries: string[] | null
 }

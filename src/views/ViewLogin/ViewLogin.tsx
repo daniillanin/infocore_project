@@ -24,11 +24,10 @@ export function ViewLogin() {
     }
     const createUser = (): void => {
         dispatch(CREATE_USER({
-            email: email,
             firstName: firstName,
             lastName: lastName,
+            email: email,
             password: password,
-            role: 'user'
         }))
     }
     const loginOrRegistration = () => {

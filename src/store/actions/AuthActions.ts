@@ -1,5 +1,6 @@
 import type { User } from '../../types/AuthReducerTypes'
 import { supabase } from '../../database/supabase'
+import { router } from '../../main' 
 
 export const CREATE_USER = ({ firstName, lastName, email, password }) => async (dispatch: any): Promise<void> => {
     const { data, error } = await supabase.auth.signUp({
@@ -12,11 +13,13 @@ export const CREATE_USER = ({ firstName, lastName, email, password }) => async (
             email: email,
             firstName: firstName,
             lastName: lastName,
-            role: 'user'
+            role: 'user',
+            libraries: null
         }
         const { error } = await supabase.from('users').insert(newUser)
         if (!error) {
             dispatch({type: 'SET_CURRENT_USER', payload: newUser})
+            router.navigate('/main')
         } else {
             console.log('Ошибка добавления пользователя в TableSupabase')
         }
@@ -34,7 +37,8 @@ export const LOGIN_USER = ({ email, password }) => async (dispatch: any): Promis
         const { data: currentUser, error } = await supabase.from('users').select().eq('id', data.user?.id).single()
         if (!error) {
             dispatch({type: 'SET_CURRENT_USER', payload: currentUser})
-        } 
+            router.navigate('/main')
+        }
     }
 }
 
