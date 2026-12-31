@@ -24,7 +24,7 @@ export default function AppSidebar({visible, setVisible}: AppSidebarPropInterfac
             console.log('Ошибка выхода пользователя')  
         }
     }
-
+    
     return (
         <>
             <Sidebar visible={visible} position="right" onHide={() => setVisible(false)}>

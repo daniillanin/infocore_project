@@ -21,6 +21,9 @@
 .structure-page {
     padding: 10px;
     text-align: start;
+    &:hover {
+        cursor: pointer;
+    }
 }
 .structure-buttons-wrapper {
     display: flex;

@@ -1,0 +1,10 @@
+.not-found-wrapper {
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: center;
+    // align-items: center;
+    margin: 0 auto;
+    img {
+        height: 400px;
+    }
+}

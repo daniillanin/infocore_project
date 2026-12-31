@@ -33,7 +33,7 @@ export function AppStructure() {
                                 {item.children.map((child) => {
                                 return (
                                     <div className='structure-page' key={child.id}>
-                                        <div onClick={() => console.log(child)}>{child.label}</div>
+                                        <div onClick={() => navigate(`/main/page/${child.id}`)}>{child.label}</div>
                                     </div>
                                 )
                             })}

@@ -14,6 +14,7 @@ import { ViewLogin } from './views/ViewLogin/ViewLogin.tsx'
 import { PrimeReactProvider } from 'primereact/api'
 import { AppPage } from './components/AppPage/AppPage.tsx'
 import { AppStructure } from './components/AppSrtucture/AppSrtucture.tsx'
+import { AppNotFound } from './components/AppNotFound/AppNotFound.tsx'
 
 const requireAuth = async (): Promise<Response | null> => {
   const { data } = await supabase.auth.getUser()
@@ -59,6 +60,10 @@ const loginWithAuth = async (request): Promise<Response | null> => {
           {
             path: 'folder/:id',
             Component: AppStructure,
+          },
+          {
+            path: 'notfound',
+            Component: AppNotFound,
           }
         ]
       },

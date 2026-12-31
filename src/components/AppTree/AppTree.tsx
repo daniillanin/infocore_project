@@ -1,14 +1,12 @@
 import './AppTree.scss'
 import type { TreeNode } from 'primereact/treenode'
 import type { DataReducerInterface } from '../../types/DataReducerTypes'
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useNavigate } from 'react-router'
 import { Tree } from 'primereact/tree'
 
 export function AppTree() {
-    // const [ structure, setStructure ] = useState<TreeNode[]>([])
-    // const [ selectedKey, setSelectedKey ] = useState<string | null>(null)
     const folders = useSelector((state: DataReducerInterface) => state.dataReducer.folders)
     const pages = useSelector((state: DataReducerInterface) => state.dataReducer.pages)
     const structure = useSelector((state: DataReducerInterface) => state.dataReducer.structure)
@@ -37,13 +35,11 @@ export function AppTree() {
                     completeStructure.push(item)
                 }
             })
-            // setStructure(completeStructure)
             dispatch({type: 'SET_STRUCTURE', payload: completeStructure})
         }
     }, [folders, pages])
 
     return (
-        <>
         <Tree
             value={structure}
             selectionMode="single"
@@ -64,9 +60,6 @@ export function AppTree() {
             filterPlaceholder="Поиск"
             emptyMessage="Ничего не найдено"
             className='tree'
-        />
-        {/* <button onClick={() => dispatch({type: 'SET_SELECTED_KEY_TREE', payload: "43c31305-251d-4ce7-bf74-ffb130f86b72"})}>TEST</button> */}
-        </>
-        
+        /> 
     )
 }
