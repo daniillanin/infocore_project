@@ -40,7 +40,7 @@ export function App() {
                 dispatch({type: 'SET_SELECTED_KEY_TREE', payload: page.id})
             } else {
               //что делать если в массиве доступных библиотек пользователя нет той к которой принадлежит искомая страница
-              console.log('показ заглушки')
+              navigate('/main/notaccess')
             }
           } else {
             //что делать если нет сущности с введенным в браузерную строку id'шником
@@ -76,7 +76,7 @@ export function App() {
                 dispatch({type: 'SET_SELECTED_KEY_TREE', payload: folder.id})
             } else {
               //что делать если в массиве доступных библиотек пользователя нет той к которой принадлежит искомая папка
-              console.log('показ заглушки')
+              navigate('/main/notaccess')
             }
           } else {
             //что делать если нет сущности с введенным в браузерную строку id'шником
